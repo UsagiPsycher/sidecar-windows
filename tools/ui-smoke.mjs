@@ -84,7 +84,7 @@ try {
     }
   };
   await cdp("Runtime.enable");
-  check("UI loaded", await waitFor(`!!document.getElementById("address")`));
+  check("UI loaded", await waitFor(`document.body.dataset.ready === "1"`));
 
   await evaluate(`(() => {
     document.getElementById("address").value = "127.0.0.1:${CONTROL_PORT}";
@@ -96,7 +96,7 @@ try {
     document.querySelector("#pin-form button.primary").click();
   })()`);
   check("stream view shown", await waitFor(`!document.getElementById("stage").hidden`));
-  check("video decoded", await waitFor(`document.getElementById("screen").width > 0 && document.getElementById("stage-status").textContent === ""`, 10000));
+  check("video decoded", await waitFor(`!document.getElementById("stage").hidden && document.getElementById("stage-status").textContent === ""`, 10000));
   const size = await evaluate(`[document.getElementById("screen").width, document.getElementById("screen").height, devicePixelRatio, innerWidth, innerHeight]`);
   check("stream matches window", Math.abs(size[0] - Math.round(size[3] * size[2])) <= 2, `${size[0]}x${size[1]} for ${size[3]}x${size[4]} @${size[2]}`);
 

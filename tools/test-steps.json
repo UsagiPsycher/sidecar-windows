@@ -5,5 +5,7 @@
   {"name": "Client typecheck", "run": "npm --prefix client-windows run typecheck", "windows": true},
   {"name": "Client logic tests", "run": "node --experimental-strip-types --test client-windows/tests/logic.test.ts"},
   {"name": "Swift HostCore tests", "run": "sh tools/swift-test.sh"},
-  {"name": "Mac app build", "run": "swift build --package-path host-mac", "macos": true}
+  {"name": "Mac app build", "run": "swift build --package-path host-mac", "only": "macos"},
+  {"name": "Windows build", "run": "call build.bat", "windows": true, "only": "windows"},
+  {"name": "UI smoke test", "run": "node --experimental-websocket tools/ui-smoke.mjs", "windows": true, "only": "windows"}
 ]

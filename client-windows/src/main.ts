@@ -381,12 +381,15 @@ async function main() {
         break;
     }
   });
-  $<HTMLFormElement>("manual").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const v = $<HTMLInputElement>("address").value.trim();
-    if (v) void start(v, v);
-  });
   await openMediaSocket();
+  document.body.dataset.ready = "1";
 }
+
+// Attached at once: a submit before startup finishes must not fall back to a page reload.
+$<HTMLFormElement>("manual").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $<HTMLInputElement>("address").value.trim();
+  if (v && settings) void start(v, v);
+});
 
 void main();

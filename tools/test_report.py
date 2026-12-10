@@ -11,12 +11,13 @@ Usage:
     python3 tools/test_report.py --only "Rust tests"
     python3 tools/test_report.py --check      # is HEAD covered by a passing report? (CI, pre-push hook)
 
-Steps live in tools/test-steps.json: [{"name": ..., "run": ..., "windows": bool, "macos": bool}].
+Steps live in tools/test-steps.json: [{"name": ..., "run": ..., "windows": bool, "only": "macos" | "windows"}].
 - "windows": true runs the command with the Windows toolchain. Under WSL that means through
   cmd.exe (a .bat written to the Windows %TEMP%), with %USERPROFILE%\\.cargo\\bin on the PATH.
   On a Mac or Linux machine the same command simply runs in the local shell.
-- "macos": true marks steps that only mean something on a Mac (the app build): skipped elsewhere,
-  and the report says so.
+- "only": "macos" or "windows" limits a step to that platform (WSL counts as Windows); elsewhere
+  it is skipped and the report says so. The Mac app build is macOS-only; the UI smoke test, which
+  drives the real Windows app, is Windows-only.
 """
 from __future__ import annotations
 
@@ -71,8 +72,9 @@ def windows_bat(run: str) -> list[str]:
 
 
 def run_step(step: dict) -> dict:
-    if step.get("macos") and platform.system() != "Darwin":
-        return {**step, "ok": True, "skipped": True, "code": 0, "seconds": 0.0, "output": "skipped: needs macOS"}
+    here = "macos" if platform.system() == "Darwin" else "windows" if (is_wsl() or platform.system() == "Windows") else "linux"
+    if step.get("only") and step["only"] != here:
+        return {**step, "ok": True, "skipped": True, "code": 0, "seconds": 0.0, "output": f"skipped: needs {step['only']}"}
     if step.get("windows") and is_wsl():
         cmd, shell, cwd = windows_bat(step["run"]), False, "/mnt/c"
     else:
