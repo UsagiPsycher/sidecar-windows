@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+client-windows/src-tauri/gen/
+host-mac/.build/
+host-mac/.swiftpm/
+host-mac/build/
+*.xcuserstate
+.DS_Store
+client-windows/src-tauri/icons/android/
+client-windows/src-tauri/icons/ios/

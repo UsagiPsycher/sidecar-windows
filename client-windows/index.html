@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sidecar Windows</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <section id="picker" class="picker">
+      <header class="picker-head">
+        <h1>Sidecar Windows</h1>
+        <button id="open-settings" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.4h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+        </button>
+      </header>
+
+      <div class="hosts-block">
+        <h2>Macs</h2>
+        <ul id="hosts" class="hosts"></ul>
+        <p id="hosts-empty" class="muted" title="Open the host app on the Mac, on the same network. If nothing shows up, type its address below.">Searching…</p>
+      </div>
+
+      <form id="manual" class="manual">
+        <input id="address" type="text" placeholder="Address" title="IP or name of the Mac, optionally with :port" autocomplete="off" spellcheck="false" />
+        <button type="submit">Connect</button>
+      </form>
+      <div id="recent" class="recent"></div>
+
+      <p id="picker-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="stage" class="stage" hidden>
+      <canvas id="screen"></canvas>
+      <div id="bar" class="bar">
+        <span id="bar-host" class="bar-host"></span>
+        <span id="bar-stats" class="bar-stats" title="Round trip · frames per second · decode time · dropped frames"></span>
+        <span class="bar-spacer"></span>
+        <button id="btn-fullscreen" class="icon-btn" title="Full screen (Ctrl+Alt+Enter)" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+        <button id="btn-disconnect" class="icon-btn" title="Disconnect (Ctrl+Alt+Shift+Q)" aria-label="Disconnect">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p id="stage-status" class="stage-status"></p>
+    </section>
+
+    <dialog id="pin-dialog" class="dialog">
+      <form method="dialog" id="pin-form">
+        <h3>PIN</h3>
+        <p class="muted" id="pin-hint">Shown in the menu bar on the Mac.</p>
+        <input id="pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" required />
+        <div class="dialog-actions">
+          <button value="cancel" formnovalidate class="ghost">Cancel</button>
+          <button value="ok" class="primary">Connect</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="settings-dialog" class="dialog">
+      <form method="dialog" id="settings-form">
+        <h3>Settings</h3>
+        <label class="row" title="Ctrl on this keyboard acts as ⌘ on the Mac, and the Windows key as Control">
+          <span>Ctrl as ⌘</span><input type="checkbox" id="set-swap" />
+        </label>
+        <label class="row" title="Hide the Windows pointer over the stream; the Mac draws its own">
+          <span>Hide pointer</span><input type="checkbox" id="set-cursor" />
+        </label>
+        <label class="row" title="Retina rendering. Auto turns it on when Windows scales this screen by 150 % or more">
+          <span>HiDPI</span>
+          <select id="set-scale"><option value="auto">Auto</option><option value="1">Off</option><option value="2">On</option></select>
+        </label>
+        <label class="row">
+          <span>Frame rate</span>
+          <select id="set-refresh"><option value="30">30</option><option value="60">60</option><option value="120">120</option></select>
+        </label>
+        <label class="row" title="Higher looks sharper on busy screens, but needs a better network">
+          <span>Bitrate</span>
+          <span class="range"><input type="range" id="set-bitrate" min="5" max="80" step="5" /><output id="set-bitrate-out"></output></span>
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" formnovalidate class="ghost">Cancel</button>
+          <button value="ok" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+[package]
+name = "scw-client"
+description = "Windows client: shows the Mac's virtual display in a window"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "scw_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+scw-proto.workspace = true
+scw-client-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+log.workspace = true
+mdns-sd.workspace = true
+tauri = { version = "2", features = [] }
+tokio-tungstenite = "0.30"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }

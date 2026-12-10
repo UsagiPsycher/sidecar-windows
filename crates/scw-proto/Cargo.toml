@@ -1,0 +1,9 @@
+[package]
+name = "scw-proto"
+description = "Wire protocol shared by the Windows client and the host simulator"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

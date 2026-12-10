@@ -1,0 +1,19 @@
+# Tests run on the developer's machine (python3 tools/test_report.py), which commits a report to
+# test-reports/. This only checks that a passing report covers the last code commit of the PR.
+name: Test report
+
+on:
+  pull_request:
+
+jobs:
+  test-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The branch head, not the merge commit GitHub creates for the pull request.
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: A passing report covers the last code commit
+        run: python3 tools/test_report.py --check

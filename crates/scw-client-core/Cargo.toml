@@ -1,0 +1,19 @@
+[package]
+name = "scw-client-core"
+description = "Client session logic: connection, UDP reassembly, discovery, input mapping"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+scw-proto.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+mdns-sd.workspace = true
+log.workspace = true
+socket2 = "0.6"
+
+[dev-dependencies]
+scw-sim.workspace = true
+openh264.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

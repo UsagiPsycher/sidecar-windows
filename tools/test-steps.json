@@ -1,0 +1,9 @@
+[
+  {"name": "Rust format", "run": "cargo fmt --all --check", "windows": true},
+  {"name": "Rust lint", "run": "cargo clippy --workspace --all-targets -- -D warnings", "windows": true},
+  {"name": "Rust tests", "run": "cargo test --workspace", "windows": true},
+  {"name": "Client typecheck", "run": "npm --prefix client-windows run typecheck", "windows": true},
+  {"name": "Client logic tests", "run": "node --experimental-strip-types --test client-windows/tests/logic.test.ts"},
+  {"name": "Swift HostCore tests", "run": "sh tools/swift-test.sh"},
+  {"name": "Mac app build", "run": "swift build --package-path host-mac", "macos": true}
+]

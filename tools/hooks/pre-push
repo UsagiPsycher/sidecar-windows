@@ -1,0 +1,19 @@
+#!/bin/sh
+# Before a push, checks that a passing test report covers the last code commit (see tools/test_report.py).
+# A push to main/master without one is refused; to another branch it is only a warning.
+# Enable once per clone: git config core.hooksPath tools/hooks
+root=$(git rev-parse --show-toplevel)
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  [ "$local_sha" = "$(git rev-parse HEAD)" ] || continue
+  if ! python3 "$root/tools/test_report.py" --check; then
+    case "$remote_ref" in
+      refs/heads/main|refs/heads/master)
+        echo "Push to ${remote_ref#refs/heads/} refused: run python3 tools/test_report.py first."
+        exit 1 ;;
+      *)
+        echo "Warning: no passing test report for this branch yet." ;;
+    esac
+  fi
+done
+exit 0

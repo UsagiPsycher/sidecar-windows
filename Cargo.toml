@@ -1,0 +1,28 @@
+[workspace]
+members = ["crates/scw-proto", "crates/scw-client-core", "crates/scw-sim", "client-windows/src-tauri"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+scw-proto = { path = "crates/scw-proto" }
+scw-client-core = { path = "crates/scw-client-core" }
+scw-sim = { path = "crates/scw-sim" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util"] }
+mdns-sd = "0.22"
+openh264 = "0.9"
+log = "0.4"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
+
+# openh264 is C code: keep it optimized in debug builds, or the simulator cannot keep up.
+[profile.dev.package.openh264-sys2]
+opt-level = 3
